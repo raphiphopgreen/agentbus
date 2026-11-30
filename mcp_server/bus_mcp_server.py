@@ -26,6 +26,9 @@ DIRS = {
 }
 RECEIPTS = os.path.join(BUS, "receipts")
 MEMORY_DIR = os.path.join(BUS, "memory")
+for _d in DIRS.values():
+    os.makedirs(_d, exist_ok=True)
+os.makedirs(RECEIPTS, exist_ok=True)
 os.makedirs(MEMORY_DIR, exist_ok=True)   # v2.1 共享记忆层：目录由代码确保存在
 AGENTS_FILE = os.path.join(BUS, "agents.json")
 STALE_MINUTES = 20          # 心跳超时（疑似卡住）

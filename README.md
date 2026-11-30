@@ -79,7 +79,7 @@ agentbus/
 ├─ agents.json                 # 能力注册表示例
 ├─ mcp_server/
 │  ├─ bus_mcp_server.py        # MCP 服务本体（零依赖）
-│  └─ tests/                   # 工具与协议测试
+│  └─ test_*.py                # 14 个工具与协议测试
 ├─ scripts/
 │  └─ bus-punch.ps1            # Windows 可选：有 ready 卡时自动激活窗口领单
 ├─ templates/
@@ -122,22 +122,22 @@ inbox/  doing/  done/  blocked/  decisions/  artifacts/  receipts/  memory/  pun
 ## 测试
 
 ```bash
-python mcp_server/tests/test_qa_gates.py
-python mcp_server/tests/test_budget_hardstop.py
-python mcp_server/tests/test_capability_routing.py
-python mcp_server/tests/test_mcp_protocol.py
+python mcp_server/test_qa_gates.py
+python mcp_server/test_budget_hardstop.py
+python mcp_server/test_capability_routing.py
+python mcp_server/test_mcp_protocol.py
 ```
 
 测试会读写 `AGENTBUS_HOME` 下的运行时目录。建议先指到一个临时目录：
 
 ```bash
-AGENTBUS_HOME=/tmp/agentbus-test python mcp_server/tests/test_qa_gates.py
+AGENTBUS_HOME=/tmp/agentbus-test python mcp_server/test_qa_gates.py
 ```
 
 Windows PowerShell：
 
 ```powershell
-$env:AGENTBUS_HOME="$env:TEMP\agentbus-test"; python mcp_server/tests/test_qa_gates.py
+$env:AGENTBUS_HOME="$env:TEMP\agentbus-test"; python mcp_server/test_qa_gates.py
 ```
 
 ## 文档
