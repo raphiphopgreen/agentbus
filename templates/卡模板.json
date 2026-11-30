@@ -1,0 +1,41 @@
+{
+  "_版本": "v2.1（2026-11-30）新增 block_kind / reject_reason / canceled_by / context_id / reference_task_ids；qa_gates 补『产物存在+非空』默认门样例。字段语义与 bus_mcp_server.py v2.1 实装一致（Trae 路 T20261129-012/013），向后兼容 v1/v2.0 卡",
+  "_纪律": "不自报完成 —— handback.report 里的 PASS 一律标注『工人自测』；review 只有总控跑过 bus_run_qa 才可写『验收通过』。详见 README 第八节",
+  "card_id": "T20261130-000",
+  "title": "（任务标题，一句话）",
+  "created": "2026-11-30T00:00:00",
+  "created_by": "orchestrator",
+  "context_id": "（同一件事的多张卡归到同一个 context_id，如 v2.1-upgrade；对齐 A2A 的 contextId。缺省=空，表示单卡独立任务）",
+  "preferred_agent": "trae|workbuddy|doubao|harness|any（显式指定优先于 needs 路由）",
+  "needs": ["能力路由用：如 python/本地文件域/联网检索；派单时可只填 needs 不填 preferred_agent"],
+  "claimed_by": "",
+  "status": "pending|claimed|doing|blocked|rejected|canceled|done|failed",
+  "heartbeat": "2026-11-30T00:00:00",
+  "started_at": "（领单时间，预算计时起点；领单时写入）",
+  "depends_on": [],
+  "reference_task_ids": ["（本卡承接/替代的前序卡号，如 [\"T20261129-014\"]；对齐 A2A 的 referenceTaskIds。终态卡不可改写，改需求就开新卡并在此登记旧卡）"],
+  "goal": "（一句话目标：做完后世界有什么不同）",
+  "workspace": "C:\\path\\to\\workspace",
+  "context_files": ["开工前必读的文件绝对路径"],
+  "constraints": ["规矩/红线，沿用接手备忘格式"],
+  "steps": [
+    "1. 第一步（完成后勾掉并更新progress+heartbeat）"
+  ],
+  "qa_gates": [
+    {"name": "示例门：自检命令", "command": "python -c \"print('OK')\"", "expect_exit": 0, "expect_contains": "OK"},
+    {"name": "默认产物门：产物存在且非空(>2000字节)", "command": "python -c \"import os,sys; p=sys.argv[1]; sys.exit(0 if os.path.exists(p) and os.path.getsize(p)>2000 else 1)\" artifacts\\\\T20261130-000\\\\产物文件.md", "expect_exit": 0, "timeout_sec": 30}
+  ],
+  "budget": {"max_minutes": 45, "note": "执行超时自动升决策卡；token 预算不可观测，用时间代理"},
+  "progress": "（当前进度，说人话）",
+  "acceptance": ["验收标准1：总控按此逐条验收", "验收标准2"],
+  "block_reason": "",
+  "block_kind": "waiting_input|waiting_dependency|waiting_budget|waiting_auth（仅 blocked 时写，bus_advance_card 校验枚举，非法值落 waiting_input。含义：waiting_input=等人/等总控拍板（含决策卡）；waiting_dependency=等 depends_on 的卡 done；waiting_budget=预算耗尽硬停；waiting_auth=等凭证/授权）",
+  "reject_reason": "（仅 rejected 时必填：为何拒单，如『能力不足』『前置卡未 done』『预算明显不够』。bus_advance_card 强制非空，空则拒单操作被打回、卡保持原状。拒单后卡回 inbox 可被重新派给更合适的 agent）",
+  "canceled_by": "（仅 canceled 时由总线写入；撤单权限只给总控 actor=doubao-main，工人撤单会被拒。撤单后卡归档进 done\\\\ 并留痕，不许删文件了事）",
+  "handback": {
+    "artifacts": ["artifacts/T20261130-000/产物文件"],
+    "report": "（数据卡：改了什么/自测结果【须标注『工人自测』】/下一步建议）"
+  },
+  "cost_note": "（积分/成本说明，供路由决策）",
+  "review": "（总控验收结论，仅总控跑过 bus_run_qa 后填写；工人不得自填）"
+}

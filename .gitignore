@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# AgentBus 运行时数据（不入库）
+inbox/
+doing/
+done/
+blocked/
+decisions/
+artifacts/
+receipts/
+memory/
+punch-log/
+
+# 本地覆盖配置
+agents.local.json
+*.local.json
+
+# 日志与临时文件
+*.log
+*.tmp
+*.bak
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

@@ -1,0 +1,64 @@
+{
+  "_说明": "AgentBus 示例能力注册表。needs 是 capabilities 的子集才匹配；active=false 不参与派单；concurrency_group 为并发互斥组（缺省=agent 自身 name）。复制后按自己的 agent 情况修改。",
+  "agents": [
+    {
+      "name": "orchestrator",
+      "capabilities": [
+        "python",
+        "本地文件域",
+        "联网检索",
+        "文档写作",
+        "总控验收"
+      ],
+      "capabilities_unverified": [],
+      "evidence": "示例：总控 agent，负责拆单、派单、巡检、验收与合并。",
+      "cost_note": "总控本体，不接执行类重活",
+      "active": true,
+      "concurrency_group": "orchestrator",
+      "track_record": {
+        "assigned": 0,
+        "ontime": 0,
+        "overbudget": 0
+      }
+    },
+    {
+      "name": "trae",
+      "capabilities": [
+        "python",
+        "本地文件域",
+        "代码工程",
+        "文档写作"
+      ],
+      "capabilities_unverified": [],
+      "evidence": "示例：本地工程执行 agent。",
+      "cost_note": "本地工程主力，适合重读轻写的工程类任务",
+      "active": true,
+      "concurrency_group": "trae",
+      "track_record": {
+        "assigned": 0,
+        "ontime": 0,
+        "overbudget": 0
+      }
+    },
+    {
+      "name": "workbuddy",
+      "capabilities": [
+        "python",
+        "本地文件域",
+        "文档写作",
+        "数据汇总",
+        "联网检索"
+      ],
+      "capabilities_unverified": [],
+      "evidence": "示例：文档与检索型 agent。",
+      "cost_note": "轻任务优先，省本地算力",
+      "active": true,
+      "concurrency_group": "workbuddy",
+      "track_record": {
+        "assigned": 0,
+        "ontime": 0,
+        "overbudget": 0
+      }
+    }
+  ]
+}
