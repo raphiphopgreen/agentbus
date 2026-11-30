@@ -79,7 +79,7 @@ agentbus/
 ├─ agents.json                 # 能力注册表示例
 ├─ mcp_server/
 │  ├─ bus_mcp_server.py        # MCP 服务本体（零依赖）
-│  └─ test_*.py                # 14 个工具与协议测试
+│  └─ test_*.py                # 12 个工具与协议测试
 ├─ scripts/
 │  └─ bus-punch.ps1            # Windows 可选：有 ready 卡时自动激活窗口领单
 ├─ templates/

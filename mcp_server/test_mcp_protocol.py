@@ -28,10 +28,12 @@ import subprocess
 from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-BUS = os.path.dirname(HERE)
+BUS = os.environ.get("AGENTBUS_HOME") or os.path.dirname(HERE)
 SERVER = os.path.join(HERE, "bus_mcp_server.py")
 PY = sys.executable
 RECEIPTS = os.path.join(BUS, "receipts")
+os.makedirs(os.path.join(BUS, "inbox"), exist_ok=True)
+os.makedirs(RECEIPTS, exist_ok=True)
 KEEP = "--keep" in sys.argv
 CID = "TEST-MCP-" + datetime.now().strftime("%H%M%S")
 
@@ -39,7 +41,7 @@ EXPECT_TOOLS = {
     "bus_assign_task", "bus_get_status", "bus_advance_card", "bus_escalate",
     "bus_read_artifact", "bus_list_cards", "bus_append_receipt", "bus_read_receipts",
     "bus_release_dependents", "bus_run_qa", "bus_register_agent", "bus_route_preview",
-    "bus_check_budget",
+    "bus_check_budget", "bus_timeline",
 }
 
 LOG = []
@@ -155,8 +157,8 @@ def main():
         tools = [t["name"] for t in r.get("result", {}).get("tools", [])]
         sys.path.insert(0, HERE)
         import bus_mcp_server as b
-        chk("P2 tools/list 13 工具齐全且与 HANDLERS 对齐",
-            len(tools) == 13 and set(tools) == EXPECT_TOOLS and set(tools) == set(b.HANDLERS.keys()),
+        chk("P2 tools/list 核心 13 + bus_timeline 齐全且与 HANDLERS 对齐",
+            len(tools) == 14 and set(tools) == EXPECT_TOOLS and set(tools) == set(b.HANDLERS.keys()),
             "%d 个 / 缺=%s 多=%s" % (len(tools),
                                      sorted(EXPECT_TOOLS - set(tools)) or "无",
                                      sorted(set(tools) - EXPECT_TOOLS) or "无"))
